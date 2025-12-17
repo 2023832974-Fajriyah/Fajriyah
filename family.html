@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fajriyah's Family</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: url('images/bg-family.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+body::before {
+  content:"";
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(255,255,255,0.85);
+  z-index: -1;
+}
+
+/* SIDEBAR */
+.sidebar {
+  height: 100%;
+  width: 230px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #6B1E2A;
+  padding-top: 30px;
+  box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+}
+
+.sidebar h3 {
+  text-align: center;
+  color: #f6f5f0;
+  font-size: 22px;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.sidebar a {
+  display: block;
+  color: #f6f5f0;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.sidebar a:hover {
+  background: #8C2B3A;
+  border-left: 3px solid #fff;
+  transform: translateX(10px);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  margin-left: 230px;
+  padding: 60px 40px;
+  min-height: 100%;
+}
+
+/* PAGE HEADER */
+.page-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  color: #4F1420;
+  letter-spacing: 3px;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: titleIn 1s forwards;
+}
+
+.page-title::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 4px;
+  background: #8C2B3A;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  animation: underline 1s 1s forwards;
+}
+
+@keyframes titleIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes underline {
+  to { width: 60%; }
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  color: #5C2C3A;
+  opacity: 0.9;
+  margin-top: 8px;
+  font-style: italic;
+  animation: subtitleIn 1s 1.2s forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@keyframes subtitleIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FAMILY GRID */
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  justify-items: center;
+  align-items: start;
+}
+
+.family-card {
+  background: rgba(255,255,255,0.95);
+  width: 100%;
+  max-width: 260px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+  position: relative;
+}
+
+.family-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(107,30,42,0.6);
+}
+
+.family-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.family-card h2 {
+  margin: 15px 0 5px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #4F1420;
+}
+
+.family-card p {
+  font-family: 'Merriweather', serif;
+  font-size: 0.95rem;
+  color: #5C2C3A;
+  padding: 0 10px 15px;
+}
+
+/* Fade-in scroll animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  color: #4F1420;
+  font-size: 14px;
+  padding: 10px 0;
+  background: rgba(255,255,255,0.7);
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .sidebar{position:static;width:100%;}
+  .main-content{margin-left:0;padding:40px 20px;}
+  .family-grid{gap:20px;}
+}
+</style>
+</head>
+
+<body>
+<div class="sidebar">
+  <h3>✿ MENU ✿</h3>
+  <li><a href="index.html">Home</a>
+  <li><a href="aboutme.html">About Me</a>
+  <li><a href="education.html">Education</a>
+  <li><a href="experience.html">Experience</a>
+  <li><a href="fun facts.html">Fun Facts</a>
+  <li><a href="family.html">Family</a>
+  <li><a href="friends.html">Friends</a>
+  <li><a href="gallery.html">Gallery</a>
+</div>
+
+<div class="main-content">
+  <header class="page-header">
+    <h1 class="page-title">IDAMAN'S FAMILY</h1>
+    <p class="page-subtitle">Family is where life begins and love never ends 🌿</p>
+  </header>
+
+  <section class="family-grid">
+    <div class="family-card fade-in">
+      <img src="images/father.jpg" alt="Parents">
+      <h2>My First Love 'Abah'</h2>
+      <p>Mr. Zulazman Said – My role model who guides and supports me.</p>
+    </div>
+
+    <div class="family-card fade-in">
+      <img src="images/mother.jpg" alt="Mother">
+      <h2>My Heavenly 'Ummi'</h2>
+      <p>Mrs. Norlida Jusoh – My greatest cheerleader.</p>
+    </div>
+
+    <div class="family-card fade-in">
+      <img src="images/sibling.jpg" alt="Sibling">
+      <h2>My Fun Siblings</h2>
+      <p>From left - Adik, Along, Suyaa & Ana</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  © 2025 This website is for educational purposes only | Nur Ain Fajriyah binti Zulazman
+</footer>
+
+<script>
+const faders = document.querySelectorAll('.fade-in');
+window.addEventListener('scroll', () => {
+  faders.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 50) el.classList.add('visible');
+  });
+});
+</script>
+</body>
+</html>

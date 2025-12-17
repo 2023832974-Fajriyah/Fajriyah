@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fajriyah's Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+html, body {
+  margin:0;
+  padding:0;
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background: linear-gradient(rgba(255,255,255,0.6), rgba(255,245,230,0.6)), url('images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color:#4d1a1a;
+}
+
+/* Make main content take remaining space */
+.main {
+  margin-left: 230px; /* for sidebar */
+  padding: 60px 40px;
+  flex:1; /* takes all remaining space */
+  position: relative;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  height: 100%;
+  width: 230px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #6B1E2A;
+  padding-top:30px;
+  box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+.sidebar h3 {
+  text-align:center;
+  color:#f6f5f0;
+  font-size:22px;
+  margin-bottom:30px;
+  letter-spacing:1px;
+}
+.sidebar a {
+  display:block;
+  color:#f6f5f0;
+  text-decoration:none;
+  padding:14px 25px;
+  border-left:3px solid transparent;
+  margin-bottom:5px;
+  transition:0.3s;
+  font-size:16px;
+}
+.sidebar a:hover {
+  background:#8C2B3A;
+  border-left:3px solid #fff;
+  transform:translateX(10px);
+}
+
+/* ===== HEADER ===== */
+h1 {
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  color:#ff4d6d;
+  margin-bottom:10px;
+  text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d; }
+  50% { text-shadow: 0 0 10px #ff85a2, 0 0 20px #ff85a2, 0 0 30px #ff85a2; }
+  100% { text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d; }
+}
+h2 {
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;
+  margin-bottom:40px;
+  color:#6B1E2A;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+/* ===== CATEGORY BUTTONS ===== */
+.category-btns { text-align:center; margin-bottom:30px; }
+.category-btns button {
+  background:#6B1E2A; color:#fff; border:none; padding:12px 20px; margin:0 10px; border-radius:10px; cursor:pointer; font-size:1rem; transition:0.3s;
+}
+.category-btns button:hover { background:#8C2B3A; transform:scale(1.05); }
+
+/* ===== SLIDER ===== */
+.slider-container {
+  overflow:hidden;
+  position:relative;
+  height:220px;
+  margin-bottom:50px;
+}
+.slider-track {
+  display:flex;
+  width:max-content;
+  animation: slide 20s linear infinite;
+}
+.slider-track.paused { animation-play-state:paused; }
+.slide-item {
+  position:relative;
+  margin:0 10px;
+}
+.slide-item img {
+  width:200px;
+  height:200px;
+  object-fit:cover;
+  border-radius:20px;
+  cursor:pointer;
+  transition: transform 0.3s;
+}
+.slide-item img:hover { transform: scale(1.05); }
+@keyframes slide {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.4);
+  z-index:999;
+  justify-content:center;
+  align-items:center;
+}
+.modal-content {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  background:#fff;
+  border-radius:15px;
+  max-width:800px;
+  width:90%;
+  padding:20px;
+  animation: slideIn 0.5s ease forwards;
+}
+.modal-content img {
+  width:50%;
+  border-radius:15px;
+  margin-right:20px;
+  transform:translateX(-50px);
+  opacity:0;
+  animation: slideImage 0.5s forwards;
+}
+.modal-caption {
+  flex:1;
+  color:#4d1a1a;
+  font-size:16px;
+  transform:translateX(50px);
+  opacity:0;
+  animation: slideCaption 0.5s forwards;
+}
+.close {
+  position:absolute;
+  top:10px; right:15px;
+  font-size:28px;
+  font-weight:bold;
+  cursor:pointer;
+  color:#6B1E2A;
+}
+.close:hover { color:#8C2B3A; }
+@keyframes slideIn { from {opacity:0; transform:scale(0.8);} to {opacity:1; transform:scale(1);} }
+@keyframes slideImage { from {opacity:0; transform:translateX(-50px);} to {opacity:1; transform:translateX(0);} }
+@keyframes slideCaption { from {opacity:0; transform:translateX(50px);} to {opacity:1; transform:translateX(0);} }
+
+/* ===== FOOTER ===== */
+footer { 
+  text-align:center; 
+  font-size:14px; 
+  color:#6B1E2A; 
+  background: rgba(255,255,255,0.7); 
+  padding:15px; 
+  border-top:1px solid #8C2B3A; 
+  border-radius:10px 10px 0 0; 
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .main{margin-left:0; padding:20px;}
+  .sidebar{width:100%; flex-direction:row; justify-content:space-around; padding:10px;}
+  .slide-item img{width:150px;height:150px;}
+  .modal-content { flex-direction:column; }
+  .modal-content img { width:100%; margin:0 0 15px 0; animation:none; }
+  .modal-caption { transform:none; animation:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h3>✿ MENU ✿</h3>
+  <a href="index.html">Home</a>
+  <a href="aboutme.html">About Me</a>
+  <a href="education.html">Education</a>
+  <a href="experience.html">Experience</a>
+  <a href="funfacts.html">Fun Facts</a>
+  <a href="family.html">Family</a>
+  <a href="friends.html">Friends</a>
+  <a href="gallery.html">Gallery</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+  <h1>MY GALLERY</h1>
+  <h2>“Snapshots of Happiness 📸”</h2>
+
+  <div class="category-btns">
+    <button id="travelBtn">Travel & Adventures</button>
+    <button id="funBtn">Fun & Random</button>
+  </div>
+
+  <!-- Travel Slider -->
+  <div class="slider-container" id="travelSlider" style="display:none;">
+    <div class="slider-track" id="travelTrack">
+      <div class="slide-item"><img src="images/travel1.jpg" data-caption="Beautiful of Medina"></div>
+      <div class="slide-item"><img src="images/travel2.jpg" data-caption="enjoy the beauty of the sea of Perhentian Island"></div>
+      <div class="slide-item"><img src="images/travel3.jpg" data-caption="Cameron Highlands with roommates"></div>
+      <div class="slide-item"><img src="images/travel4.jpg" data-caption="Sarawak Earth of the Eagles"></div>
+      <div class="slide-item"><img src="images/travel5.jpg" data-caption="Kuching Waterfront"></div>
+      <div class="slide-item"><img src="images/travel6.jpg" data-caption="Best place, Mecca"></div>
+      <div class="slide-item"><img src="images/travel7.jpg" data-caption="Visit Melaka after weeding"></div>
+      <div class="slide-item"><img src="images/travel8.jpg" data-caption="Lomak Salai, N9"></div>
+      <div class="slide-item"><img src="images/travel9.jpg" data-caption="Terengganu coastal wind"></div>
+      <div class="slide-item"><img src="images/travel10.jpg" data-caption="Gamuda Skyline, Kuala Lumpur"></div>
+      <div class="slide-item"><img src="images/travel11.jpg" data-caption="Prophet's Mosque"></div>
+      <div class="slide-item"><img src="images/travel1.jpg" data-caption="Beautiful of Medina"></div>
+      <div class="slide-item"><img src="images/travel2.jpg" data-caption="enjoy the beauty of the sea of Perhentian Island"></div>
+      <div class="slide-item"><img src="images/travel3.jpg" data-caption="Cameron Highlands with roommates"></div>
+      <div class="slide-item"><img src="images/travel4.jpg" data-caption="Beautiful of Medina"></div>
+      <div class="slide-item"><img src="images/travel5.jpg" data-caption="Beautiful of Medina"></div>
+      <div class="slide-item"><img src="images/travel6.jpg" data-caption="Best place, Mecca"></div>
+      <div class="slide-item"><img src="images/travel7.jpg" data-caption="Visit Melaka after weeding"></div>
+      <div class="slide-item"><img src="images/travel8.jpg" data-caption="Lomak Salai, N9"></div>
+      <div class="slide-item"><img src="images/travel9.jpg" data-caption="Terengganu coastal wind"></div>
+      <div class="slide-item"><img src="images/travel10.jpg" data-caption="Gamuda Skyline, Kuala Lumpur"></div>
+      <div class="slide-item"><img src="images/travel11.jpg" data-caption="Prophet's Mosque"></div>
+      
+    </div>
+  </div>
+
+  <!-- Fun Slider -->
+  <div class="slider-container" id="funSlider" style="display:none;">
+    <div class="slider-track" id="funTrack">
+      <div class="slide-item"><img src="images/fun1.jpg" data-caption="Having fun with friends at food festival"></div>
+      <div class="slide-item"><img src="images/fun2.jpg" data-caption="Eid night with cousins"></div>
+      <div class="slide-item"><img src="images/fun3.jpg" data-caption="My partner in industrial training"></div>
+      <div class="slide-item"><img src="images/fun4.jpg" data-caption="First eid photo with lovely family"></div>
+      <div class="slide-item"><img src="images/fun5.jpg" data-caption="Short vacation - semestar break"></div>
+      <div class="slide-item"><img src="images/fun6.jpg" data-caption="Happy after presentation"></div>
+      <div class="slide-item"><img src="images/fun7.jpg" data-caption="Mirror selfie with housemates"></div>
+      <div class="slide-item"><img src="images/fun8.jpg" data-caption="Trio presentation"></div>
+      <div class="slide-item"><img src="images/fun9.jpg" data-caption="My high school friends"></div>
+      <div class="slide-item"><img src="images/fun10.jpg" data-caption="Precious pictures - my 5th birthday"></div>
+      <div class="slide-item"><img src="images/fun11.jpg" data-caption="Photoshoot gang"></div>
+      <div class="slide-item"><img src="images/fun12.jpg" data-caption="One with Madam Soff"></div>
+      <div class="slide-item"><img src="images/fun13.jpg" data-caption="Dean's list gang"></div>
+      <div class="slide-item"><img src="images/fun14.jpg" data-caption="Happy weekend - Jeram Mengaji Pasir Puteh"></div>
+      <div class="slide-item"><img src="images/fun15.jpg" data-caption="Grouping Assignment - Airport Kota Bharu"></div>
+      <div class="slide-item"><img src="images/fun16.jpg" data-caption="Photoshoot last semestar with classmates"></div>
+      <div class="slide-item"><img src="images/fun17.jpg" data-caption="Photobooth at event"></div>
+      <div class="slide-item"><img src="images/fun18.jpg" data-caption="Industrial training - Brainstorming night"></div>
+      <div class="slide-item"><img src="images/fun19.jpg" data-caption="Industrial training - Celebration of the Prophet's birthday"></div>
+      <div class="slide-item"><img src="images/fun20.jpg" data-caption="Industrial training - Celebration of the Prophet's birthday"></div>
+      <div class="slide-item"><img src="images/fun21.jpg" data-caption="Same people, Different Day"></div>
+      <div class="slide-item"><img src="images/fun22.jpg" data-caption="Photoshoot first semestar with classmates"></div>
+      <div class="slide-item"><img src="images/fun23.jpg" data-caption="Photoshoot second semestar with classmates"></div>
+      <div class="slide-item"><img src="images/fun24.jpg" data-caption="When we were little with my sister"></div>
+      <div class="slide-item"><img src="images/fun25.jpg" data-caption="Classmate highschool - Last Day"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  © 2025 This website is for educational purposes only | Nur Ain Fajriyah binti Zulazman
+</footer>
+
+<script>
+// Buttons
+const travelBtn = document.getElementById('travelBtn');
+const funBtn = document.getElementById('funBtn');
+const travelSlider = document.getElementById('travelSlider');
+const funSlider = document.getElementById('funSlider');
+const travelTrack = document.getElementById('travelTrack');
+const funTrack = document.getElementById('funTrack');
+
+// Modal
+const modal = document.getElementById('modal');
+const modalImage = document.getElementById('modalImage');
+const modalCaption = document.getElementById('modalCaption');
+const closeModalBtn = document.getElementById('closeModal');
+
+// Pause slider
+const pauseTracks = [travelTrack, funTrack];
+
+// Show slider category
+travelBtn.addEventListener('click', ()=>{ travelSlider.style.display='block'; funSlider.style.display='none'; });
+funBtn.addEventListener('click', ()=>{ funSlider.style.display='block'; travelSlider.style.display='none'; });
+
+// Click image to open modal
+document.querySelectorAll('.slide-item img').forEach(img=>{
+  img.addEventListener('click', ()=>{
+    modal.style.display='flex';
+    modalImage.src = img.src;
+    modalCaption.textContent = img.getAttribute('data-caption');
+    pauseTracks.forEach(track => track.classList.add('paused'));
+  });
+});
+
+// Close modal
+closeModalBtn.addEventListener('click', ()=>{
+  modal.style.display='none';
+  pauseTracks.forEach(track => track.classList.remove('paused'));
+});
+window.addEventListener('click', (e)=>{
+  if(e.target==modal){
+    modal.style.display='none';
+    pauseTracks.forEach(track => track.classList.remove('paused'));
+  }
+});
+</script>
+
+</body>
+</html>

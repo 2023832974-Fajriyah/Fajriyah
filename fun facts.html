@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fajriyah's Fun Facts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif;margin:0;padding:0;}
+body{
+  background:url('images/bg-funfacts.jpg') no-repeat center center fixed;
+  background-size:cover;
+  color:#333;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.85);
+  z-index:-1;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:230px;
+  height:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  background:#6B1E2A;
+  padding-top:30px;
+  box-shadow:3px 0 15px rgba(0,0,0,0.2);
+}
+.sidebar h3{
+  text-align:center;
+  color:#f6f5f0;
+  font-size:22px;
+  margin-bottom:30px;
+  letter-spacing:1px;
+}
+.sidebar a{
+  display:block;
+  color:#f6f5f0;
+  text-decoration:none;
+  padding:14px 25px;
+  border-left:3px solid transparent;
+  transition:all 0.3s ease;
+  position:relative;
+}
+.sidebar a:hover{
+  background:#8C2B3A;
+  border-left:3px solid #fff;
+  transform:translateX(10px);
+}
+
+/* MAIN CONTENT */
+.main-content{
+  margin-left:230px;
+  padding:60px 40px;
+  min-height:100%;
+  flex:1;
+}
+
+/* PAGE HEADER */
+.page-header{
+  text-align:center;
+  margin-bottom:50px;
+}
+.page-title{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  color:#4F1420;
+  letter-spacing:2px;
+  position:relative;
+  display:inline-block;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+.page-title::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:50%;
+  height:100%;
+  background:linear-gradient(120deg, rgba(255,255,255,0.2), rgba(255,255,255,0.7), rgba(255,255,255,0.2));
+  transform:skewX(-25deg);
+  animation:shine 3s infinite;
+}
+@keyframes shine{
+  0%{left:-100%;}
+  100%{left:125%;}
+}
+.page-subtitle{
+  font-size:1.2rem;
+  color:#5C2C3A;
+  margin-top:8px;
+  font-style:italic;
+}
+
+/* FUN FACTS GRID */
+.funfacts-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+.card{
+  background:rgba(255,255,255,0.95);
+  border-radius:15px;
+  padding:25px;
+  text-align:center;
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+  font-weight:500;
+  color:#4F1420;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  position:relative;
+}
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 20px 40px rgba(107,30,42,0.6);
+  background:#6B1E2A; /* MAROON */
+  color:#fff;
+}
+.card:hover h3, .card:hover p{
+  color:#fff;
+}
+
+/* CENTER ROW */
+.center-row{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+
+/* FADE-IN ON SCROLL */
+.fade-in{
+  opacity:0;
+  transform:translateY(40px);
+  transition: all 1s ease-out;
+}
+.fade-in.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:100;
+  overflow-y:auto;
+  padding:50px 20px;
+}
+.modal-content{
+  background:rgba(255,255,255,0.95);
+  margin:auto;
+  padding:20px;
+  border-radius:15px;
+  max-width:500px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  color:#4F1420;
+  transform:scale(0.8);
+  opacity:0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.modal.show .modal-content{
+  transform:scale(1);
+  opacity:1;
+}
+.modal-content img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+.close{
+  float:right;
+  font-size:28px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.close:hover{color:#8C2B3A;}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  margin-top:40px;
+  color:#4F1420;
+  font-size:14px;
+  padding-bottom:30px;
+  background:rgba(255,255,255,0.7);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main-content{margin-left:0;padding:20px;}
+  .sidebar{position:static;width:100%;flex-direction:row;justify-content:space-around;padding:10px;}
+  .center-row{justify-content:center;}
+}
+</style>
+</head>
+
+<body>
+<div class="sidebar">
+  <h3>✿ MENU ✿</h3>
+  <a href="index.html">Home</a>
+  <a href="aboutme.html">About Me</a>
+  <a href="education.html">Education</a>
+  <a href="experience.html">Experience</a>
+  <a href="funfacts.html">Fun Facts</a>
+  <a href="family.html">Family</a>
+  <a href="friends.html">Friends</a>
+  <a href="gallery.html">Gallery</a>
+</div>
+
+<div class="main-content">
+  <header class="page-header">
+    <h1 class="page-title">FUN FACTS ABOUT ME</h1>
+    <p class="page-subtitle">Some quirky and fun facts about me that make life more colorful! 🌸</p>
+  </header>
+
+  <!-- FIRST GRID -->
+  <div class="funfacts-grid">
+    <div class="card fade-in" onclick="openModal('creativeModal')">
+      <h3>🔥 Favourite Hobby</h3>
+      <p>I love cooking whenever I have free time.</p>
+    </div>
+    <div class="card fade-in" onclick="openModal('foodModal')">
+      <h3>🍽️ Food & Drinks</h3>
+      <p>I enjoy tasting new dishes and drinks.</p>
+    </div>
+    <div class="card fade-in" onclick="openModal('natureModal')">
+      <h3>🌿 Nature Lover</h3>
+      <p>Enjoy hiking and greenery.</p>
+    </div>
+  </div>
+
+  <!-- CENTER ROW -->
+  <div class="center-row">
+    <div class="card fade-in" onclick="openModal('travelModal')">
+      <h3>✈️ Travel Lover</h3>
+      <p>Love exploring new places and cultures.</p>
+    </div>
+    <div class="card fade-in" onclick="openModal('ambitionModal')">
+      <h3>👩‍🏫 My Ambition</h3>
+      <p>Become a knowledgeable and inspiring lecturer.</p>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="creativeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('creativeModal')">&times;</span>
+      <h2>🔥 Favourite Hobby</h2>
+      <img src="images/hobby1.jpg" alt="Hobby">
+      <img src="images/hobby2.jpg" alt="Hobby">
+      <p>LAKSAM KELANTAN | SPAGHETTI AGLO OLIO SEAFOOD</p>
+    </div>
+  </div>
+  <div id="foodModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('foodModal')">&times;</span>
+      <h2>🍽️ Food & Drinks</h2>
+      <img src="images/food1.jpg" alt="Food">
+      <img src="images/food2.jpg" alt="Food">
+      <p>MASAK LEMAK CILI API KAMPUNG & WATERMELON LYCHEE JUICE</p>
+    </div>
+  </div>
+  <div id="natureModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('natureModal')">&times;</span>
+      <h2>🌿 Nature Lover</h2>
+      <img src="images/nature1.jpg" alt="Nature">
+      <img src="images/nature2.jpg" alt="Nature">
+      <p>I LOVE HIKING, EXPLORING FORESTS & SPENDING TIME IN NATURE TO RELAX AND RECHARGE MY MIND</p>
+    </div>
+  </div>
+  <div id="travelModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('travelModal')">&times;</span>
+      <h2>✈️ Travel Lover</h2>
+      <img src="images/travel.jpg" alt="Travel">
+      <p>I ENJOY VISITING NEW COUNTRIES, LEARNING ABOUT DIFFERENT CULTURES AND CAPTURING MEMORIES THROUGH PHOTOGRAPHY</p>
+    </div>
+  </div>
+  <div id="ambitionModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('ambitionModal')">&times;</span>
+      <h2>👩‍🏫 My Ambition</h2>
+      <img src="images/ambition.jpg" alt="Ambition">
+      <p>I HOPE TO NURTURE FUTURE LEADERS THROUGH TEACHING</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+© 2025 This website is for educational purposes only | Nur Ain Fajriyah binti Zulazman
+</footer>
+
+<script>
+const faders=document.querySelectorAll('.fade-in');
+window.addEventListener('scroll',()=>{
+  faders.forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-100){
+      el.classList.add('visible');
+    }
+  });
+});
+
+function openModal(id){
+  const modal=document.getElementById(id);
+  modal.style.display="block";
+  modal.classList.add('show');
+  document.body.style.overflow="hidden";
+}
+function closeModal(id){
+  const modal=document.getElementById(id);
+  modal.classList.remove('show');
+  setTimeout(()=>{modal.style.display="none";document.body.style.overflow="auto";},400);
+}
+window.onclick=function(event){
+  document.querySelectorAll('.modal').forEach(modal=>{
+    if(event.target===modal){
+      modal.classList.remove('show');
+      setTimeout(()=>{modal.style.display="none";document.body.style.overflow="auto";},400);
+    }
+  });
+}
+</script>
+</body>
+</html>

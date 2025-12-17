@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fajriyah's Friends - Floating Wow Edition</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* Body & Background */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('images/background2.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(255,255,255,0.85);
+  z-index: -1;
+}
+
+/* Sidebar */
+.sidebar {
+  height: 100%;
+  width: 230px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #6B1E2A;
+  padding-top: 30px;
+  box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.sidebar h3 {
+  text-align: center;
+  color: #f6f5f0;
+  letter-spacing: 1px;
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.sidebar a {
+  display: block;
+  color: #f6f5f0;
+  text-decoration: none;
+  padding: 14px 25px;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+  font-size: 16px;
+}
+
+.sidebar a:hover {
+  background: #8C2B3A;
+  border-left: 3px solid #fff;
+  transform: translateX(10px);
+}
+
+/* Main Content */
+.main {
+  margin-left: 230px;
+  padding: 60px 40px;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+/* Header - MY FRIENDS */
+h1 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #6B1E2A, #FF69B4, #8C2B3A);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  animation: gradientMove 5s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Subheading */
+h2 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  color: #4F1420;
+  font-size: 1.8rem;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+/* Floating Friends Grid */
+.friends-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  perspective: 1000px;
+}
+
+/* Friend Card */
+.friend-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  width: 220px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(107,30,42,0.25);
+  transform: rotate(-3deg);
+  transition: transform 0.4s, box-shadow 0.4s;
+  animation: float 4s ease-in-out infinite;
+}
+
+.friend-card:nth-child(2) { transform: rotate(2deg); animation-delay: 0.2s; }
+.friend-card:nth-child(3) { transform: rotate(-2deg); animation-delay: 0.4s; }
+.friend-card:nth-child(4) { transform: rotate(3deg); animation-delay: 0.6s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg);}
+  50% { transform: translateY(-10px) rotate(3deg);}
+}
+
+/* Hover Effect */
+.friend-card:hover {
+  transform: scale(1.08) rotate(0deg);
+  box-shadow: 0 20px 40px rgba(107,30,42,0.5);
+}
+
+/* Friend Image */
+.friend-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #6B1E2A;
+  transition: transform 0.4s, box-shadow 0.4s;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Shine effect on image */
+.friend-card img::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0), rgba(255,255,255,0.5), rgba(255,255,255,0));
+  transform: skewX(-25deg);
+  animation: shineImg 2s infinite;
+}
+
+@keyframes shineImg {
+  0% { left: -50%; }
+  100% { left: 150%; }
+}
+
+/* Caption */
+.friend-card h3 {
+  margin: 15px 0 5px 0;
+  font-family: 'Playfair Display', serif;
+  color: #6B1E2A;
+}
+
+.friend-card p {
+  font-size: 0.85rem;
+  font-family: 'Poppins', sans-serif;
+  color: #4F1420;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  backdrop-filter: blur(5px);
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.95);
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(107,30,42,0.4);
+  animation: popUp 0.5s ease;
+  text-align: center;
+}
+
+@keyframes popUp {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.close {
+  color: #4F1420;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #FF69B4;
+}
+
+/* Footer always at bottom */
+footer {
+  text-align: center;
+  color: #4F1420;
+  font-size: 14px;
+  padding: 20px 0;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 -5px 15px rgba(107,30,42,0.15);
+  margin-top: auto;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .main { margin-left:0; padding:20px;}
+  .sidebar { width:100%; flex-direction:row; justify-content:space-around; padding:10px;}
+  .friends-grid { gap:20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h3>✿ MENU ✿</h3>
+  <a href="index.html">Home</a>
+  <a href="aboutme.html">About Me</a>
+  <a href="education.html">Education</a>
+  <a href="experience.html">Experience</a>
+  <a href="funfacts.html">Fun Facts</a>
+  <a href="family.html">Family</a>
+  <a href="friends.html">Friends</a>
+  <a href="gallery.html">Gallery</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+  <h1>MY FRIENDS</h1>
+  <h2>Click on each friend to view!</h2>
+
+  <div class="friends-grid">
+    <div class="friend-card" onclick="openModal('modal1')">
+      <img src="images/friend1.jpg" alt="Friend 1">
+      <h3>Neighbourhood</h3>
+      <p>Bestie since school days.</p>
+    </div>
+    <div class="friend-card" onclick="openModal('modal2')">
+      <img src="images/friend2.jpg" alt="Friend 2">
+      <h3>Primary & High school</h3>
+      <p>Travel buddy & foodie.</p>
+    </div>
+    <div class="friend-card" onclick="openModal('modal3')">
+      <img src="images/friend3.jpg" alt="Friend 3">
+      <h3>Diploma school</h3>
+      <p>Always full of laughter.</p>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal1')">&times;</span>
+      <img src="images/friend1.jpg" alt="Friend 1">
+      <h2>Neighbourhood</h2>
+      <p>Loves coffee, weekend trips, and cheering me up!</p>
+    </div>
+  </div>
+
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal2')">&times;</span>
+      <img src="images/friend2.jpg" alt="Friend 2">
+      <h2>Primary & High school</h2>
+      <p>Exploring new places together and trying local cuisines.</p>
+    </div>
+  </div>
+
+  <div id="modal3" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal3')">&times;</span>
+      <img src="images/friend3.jpg" alt="Friend 3">
+      <h2>Diploma school</h2>
+      <p>Never a dull moment, full of jokes and positivity!</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 This website is for educational purposes only | Nur Ain Fajriyah binti Zulazman
+</footer>
+
+<script>
+// Modal JS
+function openModal(id) { document.getElementById(id).style.display = "block"; }
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
+window.onclick = function(event) {
+  const modals = ['modal1','modal2','modal3'];
+  modals.forEach(id => {
+    const modal = document.getElementById(id);
+    if(event.target == modal) modal.style.display = "none";
+  });
+}
+</script>
+
+</body>
+</html>
+
